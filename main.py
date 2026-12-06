@@ -11,7 +11,12 @@ LINE = (
 )
 
 
+MAX_CHARS = 240  # the bounty's per-entry character limit
+
+
 def main() -> None:
+    if len(LINE) > MAX_CHARS:
+        raise SystemExit(f"entry is {len(LINE)} chars; limit is {MAX_CHARS}")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
